@@ -1,0 +1,38 @@
+# Nombre del servidor, debe coincidir con el nombre del servidor en el proxy (BungeeCord/Velocity).
+server: ""
+
+# Sincronización de datos del jugador.
+# Los datos se guardan en la base de datos cuando el jugador se desconecta y se cargan cuando se conecta.
+player-data-synchronization:
+  inventory: true
+  ender-chest: true
+  health: true
+  food: true
+  potion-effects: true
+  experience: true
+  statistics: true
+
+# Sincronización periódica, se puede habilitar para sincronizar automáticamente cada cierto tiempo.
+periodic-player-data-synchronization:
+  enabled: false
+  interval: 300 # Intervalo en segundos. Debe ser por lo menos 60 segundos para evitar problemas de rendimiento.
+
+databases:
+  mongodb:
+    host: localhost
+    port: 27017
+    database: synchronizer
+    username: ""
+    password: ""
+    collection: players
+
+messages:
+  no-permission: "<gray>No tienes permisos suficientes para realizar esta acción."
+  command-usage: "<gray>Usa <white>%command%"
+  config-reloaded: "<white>[Synchronizer] <gray>La configuración ha sido recargada."
+  help:
+    - "<white>Synchronizer"
+    - "<gray> - Recargar la configuración: <white>/synchronizer reload"
+
+# Modo de depuración, se puede activar para ver información adicional en la consola.
+debug: false
